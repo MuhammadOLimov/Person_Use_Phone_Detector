@@ -40,10 +40,8 @@ while True:
     
     detect_params = model.predict(source=[video], conf=0.5, save=False)
     DP = detect_params[0].numpy()
-
     person_box = None
     phone_box = None
-
     if len(DP) != 0:
         for i in range(len(detect_params[0])):
             boxes = detect_params[0].boxes
@@ -51,15 +49,10 @@ while True:
             clsID = box.cls.numpy()[0]
             conf = box.conf.numpy()[0]
             bb = box.xyxy.numpy()[0]
-            
             if clsID == 0:  
                 person_box = bb
-                
-            
             elif clsID == 67:  
                 phone_box = bb
-            
-            
             if person_box is not None and phone_box is not None:
                 if is_overlapping(person_box, phone_box):
                    
@@ -87,8 +80,5 @@ while True:
    
     if cv.waitKey(1) == ord('q'):
         break
-
-
 cap.release()
 cv.destroyAllWindows()
-
